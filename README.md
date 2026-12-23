@@ -134,8 +134,9 @@ rule-based parser provides a basic fallback so the feature keeps working.
 Configuration (optional):
 
 ```bash
-OLLAMA_URL=http://life_os_ollama:11434   # any Ollama server
+OLLAMA_URL=http://car-platform-ollama:11434   # any Ollama server
 OLLAMA_MODEL=qwen2.5:1.5b               # any chat model
+OLLAMA_KEEP_ALIVE=5m                    # how long the model stays in RAM
 ```
 
 ## Tech stack

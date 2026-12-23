@@ -39,8 +39,9 @@ services:
       - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-}
       - MODEL_DIR=/models
       - FRONTEND_URL=http://car-platform-frontend
-      - OLLAMA_URL=${OLLAMA_URL:-http://life_os_ollama:11434}
+      - OLLAMA_URL=${OLLAMA_URL:-http://car-platform-ollama:11434}
       - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:1.5b}
+      - OLLAMA_KEEP_ALIVE=${OLLAMA_KEEP_ALIVE:-5m}
       - SCRAPE_MAX_PER_HOUR=${SCRAPE_MAX_PER_HOUR:-500}
       - SCRAPE_QUICK_MAX_PAGES=${SCRAPE_QUICK_MAX_PAGES:-5}
       - SCRAPE_MIN_DELAY_SECONDS=${SCRAPE_MIN_DELAY_SECONDS:-5}
@@ -107,10 +108,25 @@ services:
     networks:
       - app_net
 
+  # Local LLM for the smart filter (optional - the app falls back to a
+  # rule-based parser without it). First start needs the model once:
+  #   docker exec car-platform-ollama ollama pull qwen2.5:1.5b
+  ollama:
+    image: ollama/ollama:latest
+    container_name: car-platform-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    expose:
+      - "11434"
+    networks:
+      - app_net
+
 volumes:
   postgres_data:
   redis_data:
   models_data:
+  ollama_data:
 
 networks:
   # Shared with the reverse proxy so it can reach the frontend container.

@@ -116,7 +116,7 @@ def parse_with_llm(question: str) -> dict | None:
             json={
                 "model": config.OLLAMA_MODEL,
                 "stream": False,
-                "keep_alive": "2h",
+                "keep_alive": config.OLLAMA_KEEP_ALIVE,
                 "format": "json",  # force a JSON object from the model
                 "options": {"temperature": 0.0, "num_predict": 200},
                 "messages": [
@@ -381,7 +381,7 @@ def warm_up() -> None:
                 json={
                     "model": config.OLLAMA_MODEL,
                     "stream": False,
-                    "keep_alive": "2h",
+                    "keep_alive": config.OLLAMA_KEEP_ALIVE,
                     "options": {"num_predict": 5},
                     "messages": [{"role": "user", "content": "hi"}],
                 },
@@ -414,7 +414,7 @@ def generate_answer(question: str, filters: dict, matches: list[dict], summary: 
                 # Keep the model in memory between questions (a cold start on
                 # a small board takes minutes) and bound the answer length so
                 # latency stays predictable.
-                "keep_alive": "2h",
+                "keep_alive": config.OLLAMA_KEEP_ALIVE,
                 "options": {"temperature": 0.2, "num_predict": 220},
                 "messages": [
                     {"role": "system", "content": SYSTEM_PROMPT},
